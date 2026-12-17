@@ -26,13 +26,9 @@
   <style>
     :root { color-scheme: light only; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      height: 100%;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(0, 122, 255, 0.14), transparent 52%),
-        radial-gradient(circle at 88% 84%, rgba(255, 74, 31, 0.12), transparent 52%),
-        linear-gradient(155deg, #ffffff 0%, #eaeff7 100%);
-      background-attachment: fixed;
+    html, body {
+      min-height: 100%;
+      background-color: #eef3fb;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
@@ -41,9 +37,23 @@
       align-items: center;
       justify-content: center;
       padding: calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
-      background: transparent;
       color: #16161a;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .bg-canvas {
+      position: fixed;
+      top: -80px;
+      right: -20px;
+      bottom: -80px;
+      left: -20px;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0, 122, 255, 0.14), transparent 52%),
+        radial-gradient(circle at 88% 84%, rgba(255, 74, 31, 0.12), transparent 52%),
+        linear-gradient(155deg, #f3f7fd 0%, #eaeff7 100%);
     }
     .wrap {
       width: 100%;
@@ -133,6 +143,7 @@
   </style>
 </head>
 <body>
+  <div class="bg-canvas"></div>
   <div class="wrap">
     <div class="memojis">
       <img src="./memo_1.png" alt="Friend 1" class="memo memo-1" />
