@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
-  <meta name="theme-color" content="#faf7f2" />
+  <meta name="theme-color" content="#eef3fb" />
   <title>Join me on Macro</title>
 
   <!-- Open Graph / iMessage Rich Link Preview -->
@@ -28,7 +28,11 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       height: 100%;
-      background: #faf7f2;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(0, 122, 255, 0.14), transparent 52%),
+        radial-gradient(circle at 88% 84%, rgba(255, 74, 31, 0.12), transparent 52%),
+        linear-gradient(155deg, #ffffff 0%, #eaeff7 100%);
+      background-attachment: fixed;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
@@ -37,13 +41,13 @@
       align-items: center;
       justify-content: center;
       padding: calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
-      background: linear-gradient(180deg, #faf7f2 0%, #f2efe9 100%);
+      background: transparent;
       color: #16161a;
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
       width: 100%;
-      max-width: 340px;
+      max-width: 360px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -57,11 +61,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .memo {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 999px;
       object-fit: cover;
       border: 3.5px solid #ffffff;
@@ -69,28 +73,52 @@
       animation: floatSoft 3.6s ease-in-out infinite;
     }
     .memo-1 { background: #dcebff; position: relative; z-index: 3; animation-delay: 0s; }
-    .memo-2 { background: #dcf7e8; margin-left: -18px; position: relative; z-index: 2; animation-delay: 0.4s; }
-    .memo-3 { background: #ffe6df; margin-left: -18px; position: relative; z-index: 1; animation-delay: 0.8s; }
+    .memo-2 { background: #dcf7e8; margin-left: -16px; position: relative; z-index: 2; animation-delay: 0.4s; }
+    .memo-3 { background: #ffe6df; margin-left: -16px; position: relative; z-index: 1; animation-delay: 0.8s; }
 
     h1 {
       font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
       color: #16161a;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .subtitle {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 500;
       color: #6e7380;
-      line-height: 1.4;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
+
+    .macro-stack {
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .macro-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #ffffff;
+      border-radius: 18px;
+      padding: 13px 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-p { transform: rotate(-2.5deg) translateX(6px); }
+    .card-c { transform: rotate(2deg) translateX(-8px); }
+    .card-f { transform: rotate(-1.5deg) translateX(4px); }
+
+    .macro-lbl { font-size: 15px; font-weight: 700; }
+    .macro-val { font-size: 15.5px; font-weight: 800; color: #16161a; font-variant-numeric: tabular-nums; }
 
     .btn {
       display: block;
       width: 100%;
+      max-width: 290px;
       padding: 16px 24px;
       border-radius: 999px;
       background: #007aff;
@@ -98,7 +126,7 @@
       font-size: 16px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 10px 24px rgba(0, 122, 255, 0.25);
+      box-shadow: 0 12px 26px rgba(0, 122, 255, 0.28);
       transition: transform 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
@@ -113,7 +141,22 @@
     </div>
 
     <h1 id="headline">Join me on Macro</h1>
-    <div class="subtitle">Track daily macros together in Friends.</div>
+    <div class="subtitle">Track Macros Together.</div>
+
+    <div class="macro-stack">
+      <div class="macro-card card-p">
+        <span class="macro-lbl" style="color:#007aff">Protein</span>
+        <span class="macro-val">180g</span>
+      </div>
+      <div class="macro-card card-c">
+        <span class="macro-lbl" style="color:#00c853">Carbs</span>
+        <span class="macro-val">220g</span>
+      </div>
+      <div class="macro-card card-f">
+        <span class="macro-lbl" style="color:#ff4a1f">Fat</span>
+        <span class="macro-val">65g</span>
+      </div>
+    </div>
 
     <a id="openBtn" class="btn" href="macro://add">Open in Macro</a>
   </div>
