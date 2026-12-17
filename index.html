@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#faf7f2" />
   <title>Join me on Macro</title>
 
   <!-- Open Graph / iMessage Rich Link Preview -->
@@ -25,13 +26,17 @@
   <style>
     :root { color-scheme: light only; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      height: 100%;
+      background: #faf7f2;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px;
+      padding: calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
       background: linear-gradient(180deg, #faf7f2 0%, #f2efe9 100%);
       color: #16161a;
       -webkit-font-smoothing: antialiased;
