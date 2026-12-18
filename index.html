@@ -27,25 +27,40 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       min-height: 100%;
-      background-color: #f2f4f8;
-      background-image:
-        radial-gradient(circle at 18% 24%, rgba(0, 122, 255, 0.14), transparent 46%),
-        radial-gradient(circle at 86% 74%, rgba(255, 74, 31, 0.12), transparent 48%),
-        linear-gradient(180deg, #f2f4f8 0%, #e9ecf2 100%);
-      background-repeat: no-repeat;
+      background-color: #eff2f8;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
       min-height: 100vh;
       min-height: 100dvh;
       width: 100%;
-      background: transparent;
+      background-color: #eff2f8;
+      background-image:
+        radial-gradient(circle at 22% 34%, rgba(0, 122, 255, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 66%, rgba(255, 74, 31, 0.12), transparent 42%),
+        linear-gradient(180deg, #eef2f8 0%, #e9ecf2 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
       color: #16161a;
       -webkit-font-smoothing: antialiased;
+    }
+    .edge-top, .edge-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .edge-top {
+      top: 0;
+      background-color: #eef2f8;
+    }
+    .edge-bottom {
+      bottom: 0;
+      background-color: #e9ecf2;
     }
     .wrap {
       width: 100%;
@@ -138,6 +153,8 @@
   </style>
 </head>
 <body>
+  <div class="edge-top" aria-hidden="true"></div>
+  <div class="edge-bottom" aria-hidden="true"></div>
   <div class="wrap">
     <div class="memojis">
       <img src="./memo_1.png" alt="Friend 1" class="memo memo-1" />
