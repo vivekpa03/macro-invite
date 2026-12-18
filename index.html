@@ -27,14 +27,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
       min-height: 100%;
-      background-color: #eff2f8;
+      background-color: #e9ecf2;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      min-height: 100vh;
-      min-height: 100dvh;
+      min-height: 100lvh;
       width: 100%;
-      background-color: #eff2f8;
+      background-color: #e9ecf2;
       background-image:
         radial-gradient(circle at 22% 34%, rgba(0, 122, 255, 0.14), transparent 40%),
         radial-gradient(circle at 80% 66%, rgba(255, 74, 31, 0.12), transparent 42%),
@@ -50,16 +49,17 @@
       position: fixed;
       left: 0;
       right: 0;
-      height: 2px;
       z-index: 9999;
       pointer-events: none;
     }
     .edge-top {
       top: 0;
+      height: max(12px, env(safe-area-inset-top));
       background-color: #eef2f8;
     }
     .edge-bottom {
       bottom: 0;
+      height: max(12px, env(safe-area-inset-bottom));
       background-color: #e9ecf2;
     }
     .wrap {
